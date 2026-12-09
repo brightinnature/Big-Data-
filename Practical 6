@@ -1,0 +1,501 @@
+### Big Data Analytics – Practical No. 6
+
+20 Marks – University Practical Exam
+
+### Experiment No. 6: Illustration of WHERE Clause, AND and OR Operations in MongoDB
+
+### 1\. Aim
+
+To illustrate the use of WHERE clause, AND and OR operations in MongoDB to retrieve specific records from a collection.
+
+### 2\. Introduction
+
+MongoDB is a NoSQL database used to store data in the form of documents.
+
+The `find()` method is used to retrieve documents from a collection based on specified conditions.
+
+MongoDB provides logical operators such as `$and` and `$or` to perform operations using multiple conditions.
+
+There are three important operations in this practical:
+
+* WHERE Clause
+
+* AND Operation
+
+* OR Operation
+
+### 3\. Theory
+
+A. WHERE Clause
+
+The WHERE clause is used to retrieve records based on a specific condition.
+
+In MongoDB, the `find()` method works like the WHERE clause in SQL.
+
+Syntax:
+
+```javascript
+db.collection.find({field: value})
+```
+
+Example:
+
+```javascript
+db.StudDetails.find({location: "Chennai"})
+```
+
+It displays records where the location is Chennai.
+
+B. AND Operation
+
+The AND operation is used when all given conditions must be true.
+
+MongoDB uses the `$and` operator.
+
+Syntax:
+
+```javascript
+db.collection.find({
+    $and: [
+        {field1: value1},
+        {field2: value2}
+    ]
+})
+```
+
+C. OR Operation
+
+The OR operation is used when at least one condition must be true.
+
+MongoDB uses the `$or` operator.
+
+Syntax:
+
+```javascript
+db.collection.find({
+    $or: [
+        {field1: value1},
+        {field2: value2}
+    ]
+})
+```
+
+### 4\. Procedure / Steps
+
+Step 1: Create a Database
+
+Open MongoDB Shell or MongoDB IDE and execute:
+
+```javascript
+use Students
+```
+
+This command creates or switches to the Students database.
+
+Step 2: Create a Collection
+
+```javascript
+db.createCollection("StudDetails")
+```
+
+This command creates a collection named StudDetails.
+
+Step 3: Insert Documents into the Collection
+
+Insert the following student records:
+
+```javascript
+db.StudDetails.insertMany([
+    {
+        rno: 1,
+        name: "Bhavana",
+        location: "Chennai"
+    },
+    {
+        rno: 2,
+        name: "Amit",
+        location: "Delhi"
+    },
+    {
+        rno: 3,
+        email_id: "a@gmail.com",
+        location: "Chennai"
+    },
+    {
+        rno: 4,
+        name: "Akash",
+        location: "Bangalore"
+    }
+])
+```
+
+This command inserts multiple student documents into the collection.
+
+Step 4: Display All Records
+
+```javascript
+db.StudDetails.find()
+```
+
+This command displays all documents stored in the collection.
+
+Step 5: Execute WHERE Clause
+
+Syntax:
+
+```javascript
+db.collection.find({field: value})
+```
+
+Example:
+
+```javascript
+db.StudDetails.find({
+    location: "Chennai"
+})
+```
+
+Explanation:
+
+This query displays all student records whose location is Chennai.
+
+Step 6: Execute findOne() Operation
+
+```javascript
+db.StudDetails.findOne()
+```
+
+Explanation:
+
+This command displays only the first matching document.
+
+Step 7: Execute AND Operation
+
+Syntax:
+
+```javascript
+db.collection.find({
+    $and: [
+        {field1: value1},
+        {field2: value2}
+    ]
+})
+```
+
+Example:
+
+```javascript
+db.StudDetails.find({
+    $and: [
+        {name: "Bhavana"},
+        {location: "Chennai"}
+    ]
+})
+```
+
+Explanation:
+
+This query displays records where both conditions are true:
+
+* Name must be Bhavana.
+
+* Location must be Chennai.
+
+Step 8: Execute OR Operation
+
+Syntax:
+
+```javascript
+db.collection.find({
+    $or: [
+        {field1: value1},
+        {field2: value2}
+    ]
+})
+```
+
+Example:
+
+```javascript
+db.StudDetails.find({
+    $or: [
+        {location: "Chennai"},
+        {location: "Delhi"}
+    ]
+})
+```
+
+Explanation:
+
+This query displays records where at least one condition is true.
+
+Step 9: Insert a Single Document
+
+```javascript
+db.StudDetails.insertOne({
+    name: "Amar",
+    rno: 5
+})
+```
+
+Explanation:
+
+This command inserts one new student document into the collection.
+
+Step 10: Insert Multiple Documents
+
+```javascript
+db.StudDetails.insertMany([
+    {rno: 6, name: "A"},
+    {rno: 7, name: "B"},
+    {rno: 8, name: "C"}
+])
+```
+
+Explanation:
+
+This command inserts multiple documents at the same time.
+
+Step 11: Insert a Date Using ISODate()
+
+```javascript
+db.StudDetails.insertOne({
+    rno: 9,
+    name: "Ravi",
+    dob: ISODate("2006-02-17")
+})
+```
+
+Explanation:
+
+The `ISODate()` function is used to insert date values into MongoDB.
+
+Step 12: Insert Multiple Values for One Key
+
+```javascript
+db.StudDetails.insertOne({
+    rno: 10,
+    name: "Bhushan",
+    hobbies: [
+        "singing",
+        "cricket",
+        "reading"
+    ],
+    age: 21
+})
+```
+
+Explanation:
+
+An array is used to store multiple values in a single field.
+
+Step 13: Delete One Document
+
+```javascript
+db.StudDetails.deleteOne({
+    rno: 5
+})
+```
+
+Explanation:
+
+This command deletes one matching document from the collection.
+
+Step 14: Delete Multiple Documents
+
+```javascript
+db.StudDetails.deleteMany({
+    location: "Chennai"
+})
+```
+
+Explanation:
+
+This command deletes all matching documents from the collection.
+
+Step 15: Execute Projection Operation
+
+```javascript
+db.StudDetails.find(
+    {},
+    {name: 1, _id: 0}
+)
+```
+
+Explanation:
+
+This command displays only the names of students and hides the `_id` field.
+
+### 5\. Expected Output
+
+After executing the above commands:
+
+* Students database and StudDetails collection are created.
+
+* Multiple student records are inserted.
+
+* WHERE clause displays records based on a condition.
+
+* AND operation displays records satisfying both conditions.
+
+* OR operation displays records satisfying at least one condition.
+
+* Single and multiple documents are inserted.
+
+* Date and array values are inserted successfully.
+
+* Delete operations remove matching documents.
+
+* Projection displays only selected fields.
+
+### 6\. Result
+
+Thus, WHERE clause, AND and OR operations were successfully executed in MongoDB to retrieve, insert, delete and display specific records from the collection.
+
+### Memory Tricks for Practical 6
+
+1\. Remember W-A-O
+
+| Letter | Meaning                       |
+| ------ | ----------------------------- |
+| W      | WHERE – Find specific records |
+| A      | AND – All conditions true     |
+| O      | OR – Any one condition true   |
+
+2\. Important MongoDB commands
+
+| Command      | Easy meaning            |
+| ------------ | ----------------------- |
+| find()       | Display records         |
+| findOne()    | Display one record      |
+| insertOne()  | Insert one record       |
+| insertMany() | Insert multiple records |
+| deleteOne()  | Delete one record       |
+| deleteMany() | Delete multiple records |
+| ISODate()    | Insert date             |
+| 1            | Show field              |
+| 0            | Hide field              |
+
+3\. Most important difference
+
+### AND
+
+Both conditions
+
+All must be true
+
+### OR
+
+Either condition
+
+At least one true
+
+4\. Quick revision formula
+
+WHERE = One condition
+
+AND = All conditions
+
+OR = Any condition
+
+### Important Viva Questions and Answers
+
+Q1. What is MongoDB?
+
+MongoDB is a NoSQL database that stores data in the form of documents.
+
+Q2. What is the use of find()?
+
+The `find()` method is used to retrieve documents from a collection.
+
+Q3. What is WHERE clause?
+
+It is used to retrieve records based on a specific condition.
+
+Q4. What is the use of `$and`?
+
+It checks whether all specified conditions are true.
+
+Q5. What is the use of `$or`?
+
+It checks whether at least one specified condition is true.
+
+Q6. What is the difference between find() and findOne()?
+
+`find()` retrieves matching documents, whereas `findOne()` returns one matching document.
+
+Q7. What is insertOne()?
+
+It inserts a single document into a collection.
+
+Q8. What is insertMany()?
+
+It inserts multiple documents into a collection.
+
+Q9. What is ISODate()?
+
+It is used to insert date values in MongoDB.
+
+Q10. What is deleteMany()?
+
+It deletes all documents matching the specified condition.
+
+Q11. What is projection?
+
+Projection is used to display selected fields from documents.
+
+Q12. What is an array in MongoDB?
+
+An array stores multiple values in a single field.
+
+### Quick Revision Test
+
+5 Viva MCQs
+
+0/5 answered
+
+1. Which operator checks all conditions?
+
+$or
+
+$and
+
+$not
+
+2. Which method inserts multiple documents?
+
+insertOne()
+
+insertMany()
+
+findOne()
+
+3. Which method displays one matching document?
+
+findOne()
+
+find()
+
+deleteOne()
+
+4. Which function inserts date values?
+
+Array()
+
+ISODate()
+
+find()
+
+5. Which operation deletes multiple documents?
+
+deleteOne()
+
+deleteMany()
+
+insertMany()
+
+Submit answers
+
+Exam tip: For 20 marks, concentrate on the three main operations (WHERE, AND, OR), their syntax and examples. Also memorize `insertOne()`, `insertMany()`, `deleteOne()`, `deleteMany()` and projection.
+
+Important practical note: Keep city names exactly consistent in insertion and search queries. Your original document has `NewYork` in one place and `New York` in another; MongoDB treats them as different values.
