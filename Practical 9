@@ -1,0 +1,219 @@
+Worked for 10s
+
+### Practical No. 9 – MongoDB Projection Operators
+
+Important – 20 Marks
+
+### 1\. Aim
+
+To create and demonstrate how projection operators (`$`, `$elemMatch` and `$slice`) are used in MongoDB.
+
+### 2\. Software Required
+
+* MongoDB
+
+* MongoDB Shell (mongosh) or MongoDB Compass
+
+### 3\. Introduction
+
+Projection operators are used to retrieve specific elements from an array inside a MongoDB document.
+
+MongoDB provides the following projection operators:
+
+* $ Operator: Used to project an element in an array that matches the query condition.
+
+* $elemMatch Operator: Used to display specific array elements that match given criteria.
+
+* $slice Operator: Used to retrieve a limited number of elements from an array.
+
+### 4\. Procedure / Steps
+
+Step 1: Create a collection
+
+Create a collection named `orders` and insert sample documents.
+
+```javascript
+db.orders.insertMany([
+    {
+        order_id: 1,
+        customer_name: "Alice",
+        items: [
+            {name: "iPhone", quantity: 2},
+            {name: "Laptop", quantity: 1},
+            {name: "Headphones", quantity: 3}
+        ]
+    },
+    {
+        order_id: 2,
+        customer_name: "Bob",
+        items: [
+            {name: "Tablet", quantity: 1},
+            {name: "Smartwatch", quantity: 2}
+        ]
+    }
+])
+```
+
+Step 2: Use the $ Projection Operator
+
+The `$` operator is used to project an element in an array that matches the query condition.
+
+Example: Retrieve only the names of items from the first order.
+
+```javascript
+db.orders.find(
+    {order_id: 1},
+    {"items.name": 1, _id: 0}
+)
+```
+
+Expected output:
+
+```javascript
+{
+    items: [
+        {name: "iPhone"},
+        {name: "Laptop"},
+        {name: "Headphones"}
+    ]
+}
+```
+
+Step 3: Use the $elemMatch Projection Operator
+
+The `$elemMatch` operator is used to project specific elements that match certain criteria within an array.
+
+Example: Retrieve only the items from the first order where quantity is greater than 2.
+
+```javascript
+db.orders.find(
+    {order_id: 1},
+    {
+        items: {
+            $elemMatch: {
+                quantity: {$gt: 2}
+            }
+        },
+        _id: 0
+    }
+)
+```
+
+Expected output:
+
+```javascript
+{
+    items: [
+        {name: "Headphones", quantity: 3}
+    ]
+}
+```
+
+Step 4: Use the $slice Projection Operator
+
+The `$slice` operator is used to project a subset of elements from an array.
+
+Example: Retrieve only the first two items from the first order.
+
+```javascript
+db.orders.find(
+    {order_id: 1},
+    {
+        items: {$slice: 2},
+        _id: 0
+    }
+)
+```
+
+Expected output:
+
+```javascript
+{
+    items: [
+        {name: "iPhone", quantity: 2},
+        {name: "Laptop", quantity: 1}
+    ]
+}
+```
+
+### 5\. Difference Between Projection Operators
+
+| Operator   | Purpose                                                        |
+| ---------- | -------------------------------------------------------------- |
+| $          | Projects the first array element matching the query condition. |
+| $elemMatch | Projects the first array element matching specified criteria.  |
+| $slice     | Retrieves a specified number of array elements.                |
+
+### 6\. Result
+
+Thus, the MongoDB projection operators `$`, `$elemMatch` and `$slice` were successfully demonstrated to retrieve specific elements from arrays.
+
+### 7\. Memory Tricks for Exam
+
+### Remember: P – M – S
+
+P
+
+$ Projection – Project matching array element.
+
+M
+
+$elemMatch – Match a specific condition.
+
+S
+
+$slice – Select a limited number of elements.
+
+Easy trick:
+
+* `$` = Matching element
+
+* `$elemMatch` = Condition matching
+
+* `$slice` = Limited elements
+
+### 8\. Important Viva Questions
+
+Q1. What is a projection operator in MongoDB?
+
+Projection operators are used to retrieve specific fields or elements from documents and arrays.
+
+Q2. What is the use of `$` operator?
+
+It projects the first array element that matches the query condition.
+
+Q3. What is `$elemMatch`?
+
+It is used to retrieve the first array element that satisfies the specified condition.
+
+Q4. What is `$slice`?
+
+It is used to retrieve a limited number of elements from an array.
+
+Q5. What is an array in MongoDB?
+
+An array is a data structure that stores multiple values in a single field.
+
+Q6. What is the difference between `$elemMatch` and `$slice`?
+
+`$elemMatch` selects an array element based on a condition, whereas `$slice` selects a specified number of array elements.
+
+Q7. Which command is used to insert multiple documents?
+
+`insertMany()`.
+
+Q8. Which command is used to retrieve documents?
+
+`find()`.
+
+### Last-minute revision
+
+Remember these three operators and their examples:
+
+* `$` → Matching array element.
+
+* `$elemMatch` → Element matching a condition.
+
+* `$slice` → First two array elements.
+
+Exam tip: Practise writing the `orders` collection insertion command and all three projection queries. They are the main practical steps.
