@@ -1,0 +1,419 @@
+### Big Data Analytics – Practical No. 2
+
+20 Marks – Exam Writing Format
+
+### Experiment No. 2: Execution of Important HDFS Commands
+
+### 1\. Aim
+
+To execute important HDFS (Hadoop Distributed File System) commands using the command prompt.
+
+### 2\. Introduction
+
+HDFS stands for Hadoop Distributed File System.
+
+It is used to store large amounts of data across multiple computers in a distributed environment.
+
+HDFS provides different commands to create directories, copy files, display file contents, move files, delete files and manage storage.
+
+### 3\. Important HDFS Commands
+
+The following are important HDFS commands:
+
+| Sr. No. | Command        | Description                              |
+| ------- | -------------- | ---------------------------------------- |
+| 1       | start-all.sh   | Starts Hadoop services                   |
+| 2       | jps            | Checks running Hadoop services           |
+| 3       | -ls            | Lists files and directories              |
+| 4       | -mkdir         | Creates a directory                      |
+| 5       | -touchz        | Creates an empty file                    |
+| 6       | -put           | Copies local files to HDFS               |
+| 7       | -cat           | Displays file contents                   |
+| 8       | -get           | Copies files from HDFS to local system   |
+| 9       | -moveFromLocal | Moves local files to HDFS                |
+| 10      | -cp            | Copies files within HDFS                 |
+| 11      | -mv            | Moves files within HDFS                  |
+| 12      | -rmr           | Deletes files or directories recursively |
+| 13      | -du            | Displays the size of files               |
+| 14      | -dus           | Displays the total size                  |
+| 15      | -setrep        | Changes the replication factor           |
+
+### 4\. Procedure / Steps
+
+Step 1: Start Hadoop Services
+
+Open the command prompt and execute:
+
+```bash
+sbin/start-all.sh
+```
+
+This command starts all Hadoop services.
+
+For Windows, use:
+
+```cmd
+start-all.cmd
+```
+
+Step 2: Check Hadoop Services
+
+```bash
+jps
+```
+
+This command checks whether Hadoop services are running.
+
+Expected services:
+
+* NameNode
+
+* DataNode
+
+* ResourceManager
+
+* NodeManager
+
+* Jps
+
+Step 3: List Files and Directories
+
+```bash
+hdfs dfs -ls /
+```
+
+This command displays all files and directories in the root directory.
+
+Step 4: Create a Directory
+
+```bash
+hdfs dfs -mkdir /MCA
+```
+
+This command creates a directory named MCA in HDFS.
+
+To create a subdirectory:
+
+```bash
+hdfs dfs -mkdir /MCA/SY
+```
+
+Step 5: Create an Empty File
+
+Syntax:
+
+```bash
+hdfs dfs -touchz <file_path>
+```
+
+Example:
+
+```bash
+hdfs dfs -touchz /MCA/demo.txt
+```
+
+This command creates an empty file named demo.txt.
+
+Step 6: Copy a Local File to HDFS
+
+Syntax:
+
+```bash
+hdfs dfs -copyFromLocal <local_path> <HDFS_path>
+```
+
+Example:
+
+```bash
+hdfs dfs -put students.txt /MCA
+```
+
+This command copies the local file into the HDFS directory.
+
+Step 7: Display File Contents
+
+```bash
+hdfs dfs -cat /MCA/students.txt
+```
+
+This command displays the contents of the specified file.
+
+Step 8: Copy a File from HDFS to Local System
+
+Syntax:
+
+```bash
+hdfs dfs -copyToLocal <HDFS_path> <local_path>
+```
+
+Example:
+
+```bash
+hdfs dfs -get /MCA/students.txt .
+```
+
+This command copies the file from HDFS to the current local directory.
+
+Step 9: Move a Local File to HDFS
+
+Syntax:
+
+```bash
+hdfs dfs -moveFromLocal <local_path> <HDFS_path>
+```
+
+Example:
+
+```bash
+hdfs dfs -moveFromLocal demo.txt /MCA
+```
+
+This command moves the local file into HDFS.
+
+Step 10: Copy Files Within HDFS
+
+Syntax:
+
+```bash
+hdfs dfs -cp <source_path> <destination_path>
+```
+
+Example:
+
+```bash
+hdfs dfs -cp /MCA/students.txt /MCA/copy.txt
+```
+
+This command creates a copy of the file within HDFS.
+
+Step 11: Move Files Within HDFS
+
+Syntax:
+
+```bash
+hdfs dfs -mv <source_path> <destination_path>
+```
+
+Example:
+
+```bash
+hdfs dfs -mv /MCA/copy.txt /MCA/newcopy.txt
+```
+
+This command moves or renames a file within HDFS.
+
+Step 12: Delete a File or Directory
+
+Syntax:
+
+```bash
+hdfs dfs -rmr <filename/directoryName>
+```
+
+Example:
+
+```bash
+hdfs dfs -rm -r /MCA
+```
+
+This command deletes a file or directory recursively.
+
+Step 13: Display the Size of Each File
+
+```bash
+hdfs dfs -du /MCA
+```
+
+This command displays the size of individual files in the directory.
+
+Step 14: Display Total Directory Size
+
+```bash
+hdfs dfs -dus /MCA
+```
+
+This command displays the total size of the directory.
+
+Step 15: Change Replication Factor
+
+Syntax:
+
+```bash
+hdfs dfs -setrep -R -w 6 /MCA
+```
+
+This command changes the replication factor to 6.
+
+Explanation:
+
+* `-setrep` – Changes replication factor.
+
+* `-R` – Applies recursively.
+
+* `-w` – Waits until replication is completed.
+
+* `6` – New replication factor.
+
+The default replication factor mentioned in the practical is 3.
+
+### 5\. Expected Output
+
+After executing the commands:
+
+* Hadoop services start successfully.
+
+* HDFS directories are created.
+
+* Files are copied from local storage to HDFS.
+
+* File contents are displayed.
+
+* Files are copied and moved.
+
+* Files and directories are deleted.
+
+* File sizes are displayed.
+
+* Replication factor is changed.
+
+### 6\. Result
+
+Thus, important HDFS commands were successfully executed using the command prompt to perform file and directory operations in Hadoop.
+
+### Memory Tricks for Practical 2
+
+1\. Remember the main commands
+
+| Command | Easy meaning    |
+| ------- | --------------- |
+| -ls     | List            |
+| -mkdir  | Make directory  |
+| -touchz | Empty file      |
+| -put    | Send to HDFS    |
+| -cat    | Read file       |
+| -get    | Bring from HDFS |
+| -cp     | Copy            |
+| -mv     | Move            |
+| -rmr    | Remove          |
+| -du     | Disk usage      |
+| -setrep | Set replication |
+
+2\. Most important difference
+
+### PUT
+
+Local → HDFS
+
+Upload file
+
+### GET
+
+HDFS → Local
+
+Download file
+
+3\. Remember the sequence
+
+S – C – L – M – T – P – G – C – M – D – R
+
+* S = Start services
+
+* C = Check services
+
+* L = List files
+
+* M = Make directory
+
+* T = Touch empty file
+
+* P = Put file
+
+* G = Get file
+
+* C = Copy
+
+* M = Move
+
+* D = Delete
+
+* R = Replication
+
+### Important Viva Questions
+
+Q1. What is HDFS?
+
+HDFS stands for Hadoop Distributed File System. It is used to store large amounts of data across multiple computers.
+
+Q2. What is the use of `jps`?
+
+It checks the running Java processes.
+
+Q3. What is NameNode?
+
+NameNode manages the metadata and file system information in HDFS.
+
+Q4. What is DataNode?
+
+DataNode stores the actual data blocks.
+
+Q5. What is replication?
+
+Replication means creating multiple copies of data blocks for reliability.
+
+Q6. What is the default replication factor?
+
+The default replication factor mentioned in the practical is 3.
+
+Q7. Difference between put and get?
+
+Put copies files from local storage to HDFS, whereas get copies files from HDFS to local storage.
+
+Q8. What is the use of mkdir?
+
+It creates a new directory in HDFS.
+
+### Last-minute self-test
+
+1. Which command checks Hadoop services?
+
+jps
+
+mkdir
+
+cat
+
+2. Which command copies a local file to HDFS?
+
+get
+
+put
+
+mv
+
+3. Which command creates an empty file?
+
+touchz
+
+ls
+
+du
+
+4. Which command displays file contents?
+
+cp
+
+cat
+
+setrep
+
+5. Which command changes replication factor?
+
+get
+
+setrep
+
+mkdir
+
+Check answers
+
+Exam tip: For 20 marks, write the Aim, Introduction, all 15 commands with explanations, Expected Output and Result. Practice the PUT, GET, MKDIR, CAT and SETREP commands twice. These are especially useful to remember.
