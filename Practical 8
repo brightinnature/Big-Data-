@@ -1,0 +1,299 @@
+Worked for a couple of seconds
+
+### Practical No. 8 – MongoDB Query Selectors
+
+Important – 20 Marks
+
+### 1\. Aim
+
+To execute query selectors (Comparison Selectors and Logical Selectors) in MongoDB and display the results from a collection.
+
+### 2\. Software Required
+
+* MongoDB
+
+* MongoDB Shell (mongosh) or MongoDB Compass
+
+### 3\. Introduction
+
+Query selectors are used to retrieve documents from a MongoDB collection based on specified conditions.
+
+MongoDB provides two main types of query selectors:
+
+* Comparison Selectors: Used to compare field values with specified values.
+
+* Logical Selectors: Used to combine multiple conditions in a query.
+
+### 4\. Types of Query Selectors
+
+A. Comparison Selectors
+
+| Operator | Description                                                |
+| -------- | ---------------------------------------------------------- |
+| $eq      | Matches values equal to a specified value.                 |
+| $ne      | Matches values not equal to a specified value.             |
+| $gt      | Matches values greater than a specified value.             |
+| $gte     | Matches values greater than or equal to a specified value. |
+| $lt      | Matches values less than a specified value.                |
+| $lte     | Matches values less than or equal to a specified value.    |
+| $in      | Matches any value specified in an array.                   |
+| $nin     | Matches none of the values specified in an array.          |
+
+B. Logical Selectors
+
+| Operator | Description                                              |
+| -------- | -------------------------------------------------------- |
+| $and     | Returns documents where all conditions are true.         |
+| $or      | Returns documents where at least one condition is true.  |
+| $not     | Inverts the effect of a query expression.                |
+| $nor     | Returns documents where none of the conditions are true. |
+
+### 5\. Procedure / Steps
+
+Step 1: Create a database
+
+Open MongoDB Shell and type:
+
+```javascript
+use Store
+```
+
+This command creates or switches to the Store database.
+
+Step 2: Create a collection and insert documents
+
+Create a collection named `customers` and insert the following records.
+
+```javascript
+db.customers.insertMany([
+    {
+        _id: 1,
+        name: "Alice",
+        age: 30,
+        city: "New York"
+    },
+    {
+        _id: 2,
+        name: "Bob",
+        age: 25,
+        city: "San Francisco"
+    },
+    {
+        _id: 3,
+        name: "Charlie",
+        age: 35,
+        city: "Los Angeles"
+    },
+    {
+        _id: 4,
+        name: "David",
+        age: 28,
+        city: "Chicago"
+    },
+    {
+        _id: 5,
+        name: "Eve",
+        age: 32,
+        city: "Miami"
+    }
+])
+```
+
+Step 3: Execute comparison selectors
+
+1\. Find customers whose age is equal to 28 using `$eq`.
+
+```javascript
+db.customers.find({
+    age: {$eq: 28}
+})
+```
+
+2\. Find customers whose age is greater than 30 using `$gt`.
+
+```javascript
+db.customers.find({
+    age: {$gt: 30}
+})
+```
+
+3\. Find customers whose age is less than 30 using `$lt`.
+
+```javascript
+db.customers.find({
+    age: {$lt: 30}
+})
+```
+
+4\. Find customers whose age is greater than or equal to 30 using `$gte`.
+
+```javascript
+db.customers.find({
+    age: {$gte: 30}
+})
+```
+
+5\. Find customers whose age is either 25 or 30 using `$in`.
+
+```javascript
+db.customers.find({
+    age: {$in: [25, 30]}
+})
+```
+
+Step 4: Execute logical selectors
+
+1\. Find customers whose city is New York OR Los Angeles using `$or`.
+
+```javascript
+db.customers.find({
+    $or: [
+        {city: "New York"},
+        {city: "Los Angeles"}
+    ]
+})
+```
+
+2\. Find customers whose age is 30 AND city is New York using `$and`.
+
+```javascript
+db.customers.find({
+    $and: [
+        {age: 30},
+        {city: "New York"}
+    ]
+})
+```
+
+3\. Find customers whose age is NOT equal to 30 using `$not`.
+
+```javascript
+db.customers.find({
+    age: {$not: {$eq: 30}}
+})
+```
+
+4\. Find customers whose city is neither New York nor Miami using `$nor`.
+
+```javascript
+db.customers.find({
+    $nor: [
+        {city: "New York"},
+        {city: "Miami"}
+    ]
+})
+```
+
+Step 5: Execute a combined query
+
+Find customers whose age is greater than or equal to 18, less than 35, and whose city is New York or Miami.
+
+```javascript
+db.customers.find({
+    $and: [
+        {age: {$gte: 18}},
+        {age: {$lt: 35}},
+        {city: {$in: ["New York", "Miami"]}}
+    ]
+})
+```
+
+### 6\. Expected Output
+
+The following are examples of the results:
+
+| Query                           | Expected customer names |
+| ------------------------------- | ----------------------- |
+| Age equal to 28                 | David                   |
+| Age greater than 30             | Charlie, Eve            |
+| Age less than 30                | Bob, David              |
+| Age greater than or equal to 30 | Alice, Charlie, Eve     |
+| Age in 25 or 30                 | Alice, Bob              |
+| City New York OR Los Angeles    | Alice, Charlie          |
+| Age 30 AND city New York        | Alice                   |
+| City neither New York nor Miami | Bob, Charlie, David     |
+| Combined query                  | Alice, Eve              |
+
+### 7\. Result
+
+Thus, comparison selectors and logical selectors were successfully executed in MongoDB to retrieve documents from the customers collection.
+
+### 8\. Memory Tricks for Exam
+
+Comparison selectors – Remember E N G G L L I N
+
+* `$eq` = Equal
+
+* `$ne` = Not equal
+
+* `$gt` = Greater than
+
+* `$gte` = Greater than or equal
+
+* `$lt` = Less than
+
+* `$lte` = Less than or equal
+
+* `$in` = In the list
+
+* `$nin` = Not in the list
+
+Logical selectors – Remember A O N N
+
+* `$and` = All conditions true
+
+* `$or` = Any one condition true
+
+* `$not` = Reverse condition
+
+* `$nor` = None of the conditions true
+
+### 9\. Important Viva Questions
+
+Q1. What is a query selector in MongoDB?
+
+A query selector is used to retrieve documents based on specified conditions.
+
+Q2. What are comparison selectors?
+
+They compare field values with specified values.
+
+Q3. What is the use of `$gt`?
+
+It selects documents where the field value is greater than the specified value.
+
+Q4. What is the difference between `$gt` and `$gte`?
+
+`$gt` means greater than, whereas `$gte` means greater than or equal to.
+
+Q5. What is the use of `$in`?
+
+It selects documents where a field matches any value in the given array.
+
+Q6. What is the use of `$and`?
+
+It returns documents where all specified conditions are true.
+
+Q7. What is the difference between `$and` and `$or`?
+
+`$and` requires all conditions to be true, whereas `$or` requires at least one condition to be true.
+
+Q8. What is the use of `$nor`?
+
+It returns documents that do not match any of the specified conditions.
+
+Q9. Which command is used to display documents?
+
+`db.collection.find()`.
+
+### Last-minute revision
+
+Remember these three things:
+
+* Comparison = Compare values.
+
+* Logical = Combine conditions.
+
+* `find()` = Display matching documents.
+
+Exam tip: Write the aim, definitions, comparison table, logical table, database creation, insertion, queries, output and result. These sections make a complete practical answer.
