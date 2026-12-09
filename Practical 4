@@ -1,0 +1,367 @@
+### Big Data Analytics – Practical No. 4
+
+20 Marks – Exam Writing Format
+
+### Experiment No. 4: Execution of MapReduce Task Using Built-in Utility in Hadoop
+
+### 1\. Aim
+
+To execute a MapReduce task using the built-in utility provided by Hadoop.
+
+### 2\. Introduction
+
+Hadoop is an open-source framework used to store and process large amounts of data.
+
+MapReduce is a programming model used to process large datasets in a distributed environment.
+
+Hadoop provides built-in MapReduce utilities such as WordCount to count the frequency of words in a text file.
+
+The WordCount program performs two main operations:
+
+* Mapper: Reads the input file and generates words with value 1.
+
+* Reducer: Groups identical words and calculates their total count.
+
+### 3\. Requirements
+
+* Hadoop installed and configured.
+
+* Java installed.
+
+* Command Prompt.
+
+* Notepad.
+
+* Input text file.
+
+* Hadoop MapReduce examples JAR file.
+
+### 4\. Procedure / Steps
+
+Step 1: Create an Input File
+
+* Open Notepad.
+
+* Create a new text file.
+
+* Enter some text in the file.
+
+* Save the file with the name `Demo.txt`.
+
+Example:
+
+```text
+Apple Mango Apple
+Mango Banana Apple
+```
+
+Step 2: Locate the Hadoop JAR File
+
+Open the following location in Windows File Explorer:
+
+```text
+C:\hadoop\share\hadoop\mapreduce\
+```
+
+Find the following file:
+
+```text
+hadoop-mapreduce-examples-3.2.4.jar
+```
+
+Copy the complete path of this JAR file.
+
+Step 3: Open Command Prompt
+
+Open Command Prompt and execute the following commands to start Hadoop services:
+
+```cmd
+start-all.cmd
+```
+
+Check whether services are running:
+
+```cmd
+jps
+```
+
+Step 4: Create an Input Directory in HDFS
+
+```cmd
+hdfs dfs -mkdir /input
+```
+
+This command creates an input directory in HDFS.
+
+Step 5: Upload the Input File into HDFS
+
+```cmd
+hdfs dfs -put C:\Demo.txt /input
+```
+
+This command copies the Demo.txt file from the local system to HDFS.
+
+Check whether the file is uploaded:
+
+```cmd
+hdfs dfs -ls /input
+```
+
+Step 6: Execute the Built-in MapReduce Program
+
+Execute the following command:
+
+```cmd
+hadoop jar C:\hadoop\share\hadoop\mapreduce\hadoop-mapreduce-examples-3.2.4.jar wordcount /input /output
+```
+
+Explanation:
+
+| Command    | Description                        |
+| ---------- | ---------------------------------- |
+| hadoop jar | Executes the JAR file              |
+| JAR path   | Location of the Hadoop example JAR |
+| wordcount  | Word-count operation               |
+| /input     | Input directory                    |
+| /output    | Output directory                   |
+
+Step 7: Check Execution Status
+
+Open Google Chrome or any web browser.
+
+Enter the following URL:
+
+```text
+http://localhost:8088
+```
+
+The ResourceManager interface will open.
+
+Click on the application status section to check the execution of the MapReduce program.
+
+Step 8: Display the Output
+
+Execute the following command:
+
+```cmd
+hdfs dfs -cat /output/*
+```
+
+This command displays the final word-count result.
+
+### 5\. Expected Output
+
+For the following input:
+
+```text
+Apple Mango Apple
+Mango Banana Apple
+```
+
+The expected output is:
+
+```text
+Apple       3
+Mango       2
+Banana      1
+```
+
+The output displays each word along with its total frequency.
+
+### 6\. Error Handling
+
+Sometimes, MapReduce execution may fail due to insufficient Java heap memory.
+
+Common errors include:
+
+* Task Failed
+
+* Java Heap Space
+
+To solve this problem, follow these steps.
+
+Step 1: Open the following file:
+
+```text
+C:\hadoop\etc\hadoop\mapred-site.xml
+```
+
+Step 2: Add the following properties without deleting existing code.
+
+```xml
+<property>
+    <name>mapreduce.map.java.opts</name>
+    <value>-Xmx4096m</value>
+</property>
+
+<property>
+    <name>mapreduce.reduce.java.opts</name>
+    <value>-Xmx6144m</value>
+</property>
+```
+
+Step 3: Save the file and close it.
+
+Step 4: Delete the previous output directory.
+
+```cmd
+hdfs dfs -rm -r /output
+```
+
+Step 5: Execute the MapReduce program again.
+
+### 7\. Explanation of Memory Allocation
+
+| Setting   | Memory allocation    |
+| --------- | -------------------- |
+| -Xmx4096m | 4 GB for Mapper JVM  |
+| -Xmx6144m | 6 GB for Reducer JVM |
+
+* Mapper uses a maximum heap setting of 4096 MB.
+
+* Reducer uses a maximum heap setting of 6144 MB.
+
+These settings are examples from the practical and must be supported by the available system resources.
+
+### 8\. Result
+
+Thus, the MapReduce task was successfully executed using the built-in WordCount utility in Hadoop to calculate the frequency of words in a text file.
+
+### Memory Tricks for Practical 4
+
+1\. Remember C-L-S-R-E-O
+
+| Letter | Meaning                  |
+| ------ | ------------------------ |
+| C      | Create input file        |
+| L      | Locate JAR file          |
+| S      | Start Hadoop services    |
+| R      | Run MapReduce command    |
+| E      | Examine execution status |
+| O      | Obtain output            |
+
+2\. Most important command
+
+Memorize this command:
+
+```bash
+hadoop jar JAR_PATH wordcount INPUT OUTPUT
+```
+
+Remember:
+
+* JAR = Program
+
+* WordCount = Operation
+
+* Input = Source file
+
+* Output = Result directory
+
+3\. Error memory trick
+
+Mapper
+
+### 4 GB
+
+`4096m`
+
+Reducer
+
+### 6 GB
+
+`6144m`
+
+Remember: Before rerunning, delete the old output directory.
+
+### Important Viva Questions and Answers
+
+Q1. What is Hadoop?
+
+Hadoop is an open-source framework used to store and process large amounts of data.
+
+Q2. What is MapReduce?
+
+MapReduce is a programming model used to process large datasets.
+
+Q3. What is WordCount?
+
+WordCount is a program used to count the frequency of words in a text file.
+
+Q4. What is a JAR file?
+
+JAR stands for Java Archive. It contains Java classes and resources.
+
+Q5. Which JAR file is used in this practical?
+
+`hadoop-mapreduce-examples-3.2.4.jar`
+
+Q6. What is the use of Mapper?
+
+Mapper reads input data and generates key-value pairs.
+
+Q7. What is the use of Reducer?
+
+Reducer groups identical words and calculates their total count.
+
+Q8. What is ResourceManager?
+
+ResourceManager manages cluster resources and monitors applications in Hadoop YARN.
+
+Q9. Why do we delete the output directory before execution?
+
+Because Hadoop does not normally allow an existing output directory for a new MapReduce job.
+
+Q10. What is the use of mapred-site.xml?
+
+It contains configuration properties related to Hadoop MapReduce.
+
+### Quick Revision Test
+
+Test yourself
+
+0/5
+
+1. Which built-in utility is used in this practical?
+
+WordCount
+
+HDFS
+
+NameNode
+
+2. Which JAR file is used?
+
+hadoop-common.jar
+
+hadoop-mapreduce-examples-3.2.4.jar
+
+java.jar
+
+3. Which URL opens ResourceManager?
+
+localhost:9870
+
+localhost:8088
+
+localhost:9000
+
+4. How much memory is assigned to Mapper in the given configuration?
+
+4 GB
+
+6 GB
+
+2 GB
+
+5. What should be done before rerunning the job?
+
+Delete old output
+
+Delete Java
+
+Delete Hadoop
+
+Submit
+
+Exam tip: Practical 4 is easier than Practical 5 because you don't need to write a complete Java program. Focus on the 6 main steps, the Hadoop JAR command, output command and error-handling procedure.
