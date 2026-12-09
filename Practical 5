@@ -1,651 +1,252 @@
-### Big Data Analytics – Practical No. 5
+### Practical No. 5 – CRUD Operations in MongoDB
 
-20 Marks – University Practical Exam
-
-### Experiment No. 5: Hadoop MapReduce Program to Count the Number of Words in a Dataset
+Important – 20 Marks
 
 ### 1\. Aim
 
-To write and execute a Hadoop MapReduce program to count the number of words in a given dataset.
+To perform CRUD (Create, Read, Update and Delete) operations on documents in a MongoDB collection.
 
-### 2\. Introduction
+### 2\. Software Required
 
-Hadoop is an open-source framework used to store and process large amounts of data.
+* MongoDB
 
-MapReduce is a programming model in Hadoop used to process large datasets.
+* MongoDB Shell (mongosh) or MongoDB Compass
 
-It works in two main phases:
+### 3\. Introduction
 
-* Mapper: Reads input data, separates words and generates key-value pairs.
+CRUD stands for Create, Read, Update and Delete. These are the four basic operations used to manage data in MongoDB.
 
-* Reducer: Groups similar words and calculates their total count.
+* Create: Insert new documents into a collection.
 
-The WordCount program is used to count how many times each word appears in a text file.
+* Read: Retrieve documents from a collection.
 
-### 3\. Requirements
+* Update: Modify existing documents.
 
-* Hadoop installed and configured.
+* Delete: Remove documents from a collection.
 
-* Java JDK 1.8.
+### 4\. Procedure / Steps
 
-* Eclipse IDE.
+Step 1: Create a database
 
-* Command Prompt.
+Open MongoDB Shell and execute:
 
-* Input text file.
-
-* Hadoop JAR libraries.
-
-### 4\. Working of MapReduce
-
-MapReduce works in the following sequence:
-
-Input Dataset
-
-Apple Mango Apple Mango Apple
-
-1\. Mapper
-
-Apple → 1
-
-Mango → 1
-
-Apple → 1
-
-Mango → 1
-
-Apple → 1
-
-2\. Shuffle and Sort
-
-Apple → (1, 1, 1)
-
-Mango → (1, 1)
-
-3\. Reducer
-
-Apple → 3
-
-Mango → 2
-
-Final Output
-
-Word Count
-
-### 5\. Procedure / Steps
-
-Step 1: Open Command Prompt
-
-Open Command Prompt as Administrator.
-
-Step 2: Start Hadoop Services
-
-Execute the following commands:
-
-```cmd
-start-all.cmd
+```javascript
+use Students
 ```
 
-Check the running services:
+This command creates or switches to the `Students` database.
 
-```cmd
-jps
+Step 2: Create a collection and insert documents (Create)
+
+The `insertOne()` method inserts a single document.
+
+```javascript
+db.StudDetails.insertOne({
+    rno: 1,
+    name: "Rahul",
+    age: 22,
+    city: "Pune"
+})
 ```
 
-The output should show:
-
-* NameNode
-
-* DataNode
-
-* ResourceManager
-
-* NodeManager
-
-* Jps
-
-Step 3: Open Hadoop Web Interfaces
-
-Open Google Chrome and enter the following URLs in separate tabs.
-
-NameNode:
-
-```text
-http://localhost:9870
-```
-
-ResourceManager:
-
-```text
-http://localhost:8088
-```
-
-Step 4: Create a Directory in HDFS
-
-Execute:
-
-```cmd
-hdfs dfs -mkdir /MCA
-```
-
-This command creates a directory named MCA in HDFS.
-
-Step 5: Create an Input Text File
-
-* Open Notepad.
-
-* Create a text file named `students.txt`.
-
-* Enter some student names.
-
-* Repeat some names.
-
-* Save the file in the C drive.
-
-This file will be used as input for the MapReduce program.
-
-Step 6: Upload the File into HDFS
-
-Execute:
-
-```cmd
-hdfs dfs -put C:\students.txt /MCA
-```
-
-Check whether the file is uploaded successfully:
-
-```cmd
-hdfs dfs -ls /MCA
-```
-
-Step 7: Open Eclipse IDE
-
-* Open Eclipse IDE.
-
-* Click on File.
-
-* Select New → Java Project.
-
-* Enter the project name:
-
-```text
-MapRedWC
-```
-
-* Select JavaSE 1.8 as the execution environment.
-
-* Click Next and Finish.
-
-Step 8: Create a Package
-
-* Right-click on the newly created project.
-
-* Select New → Package.
-
-* Enter the package name:
-
-```text
-com.mapreduce.wc
-```
-
-\- Click Finish.
-
-Step 9: Add Hadoop JAR Files
-
-* Right-click on the project `MapRedWC`.
-
-* Select Build Path.
-
-* Click Configure Build Path.
-
-* Select the Libraries option.
-
-* Click Add External JARs.
-
-* Add JAR files from the following folders:
-
-```text
-C:\hadoop\share\hadoop\client
-
-C:\hadoop\share\hadoop\common
-
-C:\hadoop\share\hadoop\common\lib
-
-C:\hadoop\share\hadoop\yarn
-
-C:\hadoop\share\hadoop\mapreduce
-
-C:\hadoop\share\hadoop\hdfs
-```
-
-7\. Click Apply and Close.
-
-A folder named Referenced Libraries will appear in the project.
-
-Step 10: Create a Java Class
-
-* Right-click on the package `com.mapreduce.wc`.
-
-* Select New → Class.
-
-* Enter the class name:
-
-```text
-WordCount
-```
-
-4\. Click Finish.
-
-A file named `WordCount.java` will be created.
-
-### 6\. Java Program – WordCount.java
-
-Write the following program inside the `WordCount.java` file.
-
-```java
-package com.mapreduce.wc;
-
-import java.io.IOException;
-
-import org.apache.hadoop.conf.Configuration;
-import org.apache.hadoop.fs.Path;
-import org.apache.hadoop.io.IntWritable;
-import org.apache.hadoop.io.LongWritable;
-import org.apache.hadoop.io.Text;
-import org.apache.hadoop.mapreduce.Job;
-import org.apache.hadoop.mapreduce.Mapper;
-import org.apache.hadoop.mapreduce.Reducer;
-import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
-import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
-import org.apache.hadoop.util.GenericOptionsParser;
-
-public class WordCount {
-
-    public static void main(String[] args) throws Exception {
-
-        Configuration c = new Configuration();
-
-        String[] files = new GenericOptionsParser(c, args)
-                .getRemainingArgs();
-
-        // Check input arguments
-        if (files.length < 2) {
-            System.err.println(
-                "Usage: WordCount <input path> <output path>"
-            );
-            System.exit(-1);
-        }
-
-        Path input = new Path(files[0]);
-        Path output = new Path(files[1]);
-
-        // Create MapReduce Job
-        Job j = Job.getInstance(c, "wordcount");
-
-        j.setJarByClass(WordCount.class);
-        j.setMapperClass(MapForWordCount.class);
-        j.setReducerClass(ReduceForWordCount.class);
-
-        j.setOutputKeyClass(Text.class);
-        j.setOutputValueClass(IntWritable.class);
-
-        FileInputFormat.addInputPath(j, input);
-        FileOutputFormat.setOutputPath(j, output);
-
-        System.exit(j.waitForCompletion(true) ? 0 : 1);
+To insert multiple documents, use `insertMany()`.
+
+```javascript
+db.StudDetails.insertMany([
+    {
+        rno: 2,
+        name: "Amit",
+        age: 23,
+        city: "Mumbai"
+    },
+    {
+        rno: 3,
+        name: "Priya",
+        age: 21,
+        city: "Nashik"
+    },
+    {
+        rno: 4,
+        name: "Sneha",
+        age: 24,
+        city: "Pune"
     }
-
-    // Mapper Class
-    public static class MapForWordCount
-        extends Mapper<LongWritable, Text, Text, IntWritable> {
-
-        private final static IntWritable one =
-                new IntWritable(1);
-
-        private Text wordText = new Text();
-
-        public void map(
-            LongWritable key,
-            Text value,
-            Context con
-        ) throws IOException, InterruptedException {
-
-            String line = value.toString().trim();
-
-            String[] words = line.split("\\s+");
-
-            for (String word : words) {
-
-                if (!word.isEmpty()) {
-
-                    wordText.set(
-                        word.trim().toUpperCase()
-                    );
-
-                    con.write(wordText, one);
-                }
-            }
-        }
-    }
-
-    // Reducer Class
-    public static class ReduceForWordCount
-        extends Reducer<Text, IntWritable, Text, IntWritable> {
-
-        public void reduce(
-            Text word,
-            Iterable<IntWritable> values,
-            Context con
-        ) throws IOException, InterruptedException {
-
-            int sum = 0;
-
-            for (IntWritable value : values) {
-                sum += value.get();
-            }
-
-            con.write(word, new IntWritable(sum));
-        }
-    }
-}
+])
 ```
 
-### 7\. Explanation of the Java Program
+Step 3: Display documents (Read)
 
-A. Main Class
+The `find()` method displays all documents.
 
-The main class performs the following operations:
+```javascript
+db.StudDetails.find()
+```
 
-* Creates Hadoop configuration.
+To display documents in a readable format:
 
-* Reads input and output paths.
+```javascript
+db.StudDetails.find().pretty()
+```
 
-* Creates a MapReduce job.
+To find a particular student:
 
-* Sets Mapper and Reducer classes.
+```javascript
+db.StudDetails.find({name: "Rahul"})
+```
 
-* Defines input and output paths.
+To display only the first matching document:
 
-* Executes the MapReduce job.
+```javascript
+db.StudDetails.findOne({rno: 1})
+```
 
-B. Mapper Class
+Step 4: Update documents (Update)
 
-The Mapper class performs the following operations:
+The `updateOne()` method updates a single matching document.
 
-* Reads input data line by line.
+Syntax:
 
-* Converts the line into words.
-
-* Separates words using the split method.
-
-* Converts words into uppercase.
-
-* Assigns value 1 to every word.
-
-* Sends key-value pairs to the Reducer.
+```javascript
+db.collection.updateOne(
+    {condition},
+    {$set: {field: value}}
+)
+```
 
 Example:
 
-```text
-Apple → 1
-Mango → 1
-Apple → 1
+```javascript
+db.StudDetails.updateOne(
+    {rno: 1},
+    {$set: {age: 23}}
+)
 ```
 
-C. Reducer Class
+To update multiple documents, use `updateMany()`.
 
-The Reducer class performs the following operations:
-
-* Receives words and their values.
-
-* Groups identical words.
-
-* Adds all the values.
-
-* Calculates the total word count.
-
-* Displays the final output.
-
-Example:
-
-```text
-APPLE → 3
-MANGO → 2
+```javascript
+db.StudDetails.updateMany(
+    {city: "Pune"},
+    {$set: {city: "Pimpri"}}
+)
 ```
 
-### 8\. Export the Java Project as a JAR File
+Step 5: Delete documents (Delete)
 
-Step 11: Export the Project
+The `deleteOne()` method deletes one matching document.
 
-* Right-click on the project `MapRedWC`.
-
-* Select Export.
-
-* Select Java → JAR File.
-
-* Click Next.
-
-* Select the export destination:
-
-```text
-C:\JARFILES\WordCountMapReduce.jar
+```javascript
+db.StudDetails.deleteOne({rno: 4})
 ```
 
-* Click Save.
+The `deleteMany()` method deletes all documents matching the condition.
 
-* Click Finish and OK.
-
-The JAR file will be created.
-
-Step 12: Execute the JAR File
-
-Open Command Prompt and execute:
-
-```cmd
-hadoop jar C:\JARFILES\WordCountMapReduce.jar com.mapreduce.wc.WordCount /MCA/students.txt /output
+```javascript
+db.StudDetails.deleteMany({city: "Mumbai"})
 ```
 
-Explanation:
+To delete all documents from the collection:
 
-| Command                    | Meaning               |
-| -------------------------- | --------------------- |
-| hadoop jar                 | Executes the JAR file |
-| WordCountMapReduce.jar     | Java JAR file         |
-| com.mapreduce.wc.WordCount | Main class            |
-| /MCA/students.txt          | Input file            |
-| /output                    | Output directory      |
-
-Step 13: Display the Output
-
-Execute the following command:
-
-```cmd
-hdfs dfs -cat /output/*
+```javascript
+db.StudDetails.deleteMany({})
 ```
 
-This command displays the final word-count result.
+Note: The last command deletes every document in the collection. Use it carefully.
 
-### 9\. Expected Output
+### 5\. Important CRUD Commands
 
-Suppose the input file contains:
+| Operation       | MongoDB command |
+| --------------- | --------------- |
+| Create          | insertOne()     |
+| Create multiple | insertMany()    |
+| Read            | find()          |
+| Read one        | findOne()       |
+| Update          | updateOne()     |
+| Update multiple | updateMany()    |
+| Delete          | deleteOne()     |
+| Delete multiple | deleteMany()    |
 
-```text
-Apple Mango Apple
-Mango Apple
+### 6\. Expected Output
+
+After inserting the documents, `db.StudDetails.find()` displays records similar to:
+
+```javascript
+{rno: 1, name: "Rahul", age: 22, city: "Pune"}
+{rno: 2, name: "Amit", age: 23, city: "Mumbai"}
+{rno: 3, name: "Priya", age: 21, city: "Nashik"}
+{rno: 4, name: "Sneha", age: 24, city: "Pune"}
 ```
 
-The expected output will be:
+After updating Rahul's age, the age becomes 23.
 
-```text
-APPLE    3
-MANGO    2
-```
+After deleting the document with `rno: 4`, Sneha's record is removed.
 
-The program counts the total occurrences of each word.
+### 7\. Result
 
-### 10\. Result
+Thus, CRUD operations (Create, Read, Update and Delete) were successfully performed on the MongoDB collection.
 
-Thus, the Hadoop MapReduce WordCount program was successfully created and executed using Java and Eclipse IDE to count the number of words in a dataset.
+### 8\. Memory Tricks for Practical Exam
 
-### Memory Tricks for Practical 5
+### Remember CRUD = C R U D
 
-1\. Remember M-S-R-O
+C – Create
 
-| Letter | Meaning                         |
-| ------ | ------------------------------- |
-| M      | Mapper – Separates words        |
-| S      | Shuffle and Sort – Groups words |
-| R      | Reducer – Adds word counts      |
-| O      | Output – Displays final result  |
+INSERT
 
-2\. Remember the 13 steps
+Add new records
 
-S – C – W – U – E – P – J – C – E – R – J – X – O
+R – Read
 
-* S – Start Hadoop
+FIND
 
-* C – Check services using JPS
+Display records
 
-* W – Web interfaces
+U – Update
 
-* U – Upload input file
+UPDATE
 
-* E – Eclipse project
+Change records
 
-* P – Package creation
+D – Delete
 
-* J – JAR libraries
+DELETE
 
-* C – Create Java class
+Remove records
 
-* E – Enter Java program
+One-line trick: Insert → Find → Update → Delete.
 
-* R – Run/export preparation
+### 9\. Important Viva Questions
 
-* J – JAR export
+Q1. What is CRUD?
 
-* X – Execute JAR
+CRUD stands for Create, Read, Update and Delete.
 
-* O – Obtain output
+Q2. What is MongoDB?
 
-3\. Three most important code concepts
+MongoDB is a NoSQL, document-oriented database that stores data in BSON documents.
 
-* Mapper = Word + 1
+Q3. Which command is used to insert one document?
 
-* Reducer = Sum of values
+`insertOne()`.
 
-* Output = Word + Total count
+Q4. Which command is used to display all documents?
 
-4\. Most important commands
+`find()`.
 
-```bash
-start-all.cmd
-jps
-hdfs dfs -mkdir /MCA
-hdfs dfs -put C:\students.txt /MCA
-hdfs dfs -ls /MCA
-hadoop jar JAR_PATH CLASS INPUT OUTPUT
-hdfs dfs -cat /output/*
-```
+Q5. What is the use of updateOne()?
 
-### Important Viva Questions and Answers
+It modifies the first document matching the given condition.
 
-Q1. What is Hadoop?
+Q6. What is the difference between deleteOne() and deleteMany()?
 
-Hadoop is an open-source framework used to store and process large amounts of data.
+`deleteOne()` deletes one matching document, whereas `deleteMany()` deletes all matching documents.
 
-Q2. What is MapReduce?
+Q7. What is the use of `$set`?
 
-MapReduce is a programming model used to process large datasets.
+It is an update operator used to set or change a field's value.
 
-Q3. What is Mapper?
+Q8. What is a collection in MongoDB?
 
-Mapper reads input data, separates words and generates key-value pairs.
+A collection is a group of documents, similar to a table in a relational database.
 
-Q4. What is Reducer?
-
-Reducer groups similar words and calculates their total count.
-
-Q5. What is HDFS?
-
-HDFS stands for Hadoop Distributed File System.
-
-Q6. What is the purpose of `IntWritable`?
-
-It is used to represent integer values in Hadoop.
-
-Q7. What is the purpose of `Text`?
-
-It is used to represent string values in Hadoop.
-
-Q8. What is a JAR file?
-
-JAR stands for Java Archive. It contains compiled Java classes and resources.
-
-Q9. What is the use of Eclipse IDE?
-
-Eclipse is used to write, compile and execute Java programs.
-
-Q10. What is the purpose of `jps`?
-
-It displays running Java processes.
-
-Q11. What is Shuffle and Sort?
-
-It groups intermediate key-value pairs having the same key before sending them to the Reducer.
-
-Q12. Why do we use `hdfs dfs -cat`?
-
-It displays the contents of files stored in HDFS.
-
-### Quick Practical Test
-
-5 Viva MCQs
-
-0/5
-
-1. Which class separates the words?
-
-Reducer
-
-Mapper
-
-NameNode
-
-2. Which class calculates the total word count?
-
-Mapper
-
-Reducer
-
-DataNode
-
-3. Which Java class is created in this practical?
-
-WordCount
-
-Student
-
-Hadoop
-
-4. Which value is assigned to every word by Mapper?
-
-0
-
-1
-
-10
-
-5. Which command displays the final output?
-
-hdfs dfs -cat /output/\*
-
-jps
-
-hdfs dfs -mkdir
-
-Submit answers
-
-My exam advice: Practical 5 is one of the most important Hadoop practicals. Give extra attention to the Mapper and Reducer code, Eclipse JAR setup, execution command and output. Understand these four parts and you will be able to explain the complete practical confidently.
-
-Important: Your original practical has a small inconsistency in the final command's package name. I have used `com.mapreduce.wc.WordCount`, which matches the package and class declared in your Java program. Also ensure the input filename is consistently `students.txt`.
+Last-minute revision: Remember these four commands first: `insertOne()`, `find()`, `updateOne()`, `deleteOne()`. They are the foundation of CRUD operations.
