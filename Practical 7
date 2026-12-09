@@ -1,0 +1,299 @@
+### Big Data Analytics – Practical No. 7
+
+20 Marks – University Practical Exam
+
+### Experiment No. 7: Projection and Limit Operations in MongoDB
+
+### 1\. Aim
+
+To develop MongoDB queries to select specific fields and ignore unwanted fields of documents from a collection.
+
+### 2\. Introduction
+
+MongoDB is a NoSQL database used to store data in the form of documents.
+
+Projection is an operation used to display only the required fields from documents in a collection.
+
+The `limit()` operation is used to restrict the number of documents displayed in the result.
+
+MongoDB provides these operations to retrieve only the necessary information from a collection.
+
+### 3\. Theory
+
+A. Projection Operation
+
+Projection is used to include or exclude specific fields from the query result.
+
+Syntax:
+
+```javascript
+db.collection.find(
+    {},
+    {field1: 1, field2: 1, _id: 0}
+)
+```
+
+Explanation:
+
+* `1` – Includes the specified field.
+
+* `0` – Excludes the specified field.
+
+* `_id: 0` – Hides the default ID field.
+
+B. Limit Operation
+
+The limit operation is used to restrict the number of documents returned by a query.
+
+Syntax:
+
+```javascript
+db.collection.find().limit(5)
+```
+
+Explanation:
+
+It displays a maximum of five documents from the collection.
+
+### 4\. Procedure / Steps
+
+Step 1: Select the Database
+
+Open MongoDB Shell and select the database.
+
+```javascript
+use Students
+```
+
+Step 2: Display All Documents
+
+```javascript
+db.StudDetails.find({})
+```
+
+This command displays all documents from the StudDetails collection.
+
+Step 3: Display Only the Name Field for Roll Number 5
+
+```javascript
+db.StudDetails.find(
+    {rno: 5},
+    {name: 1}
+)
+```
+
+Explanation:
+
+This query displays the name field of the student whose roll number is 5.
+
+Step 4: Display Name and Hide the ID Field
+
+```javascript
+db.StudDetails.find(
+    {rno: 5},
+    {name: 1, _id: 0}
+)
+```
+
+Explanation:
+
+This query displays only the student's name and hides the `_id` field.
+
+Step 5: Display Only Names Without Any Condition
+
+```javascript
+db.StudDetails.find(
+    {},
+    {name: 1, _id: 0}
+)
+```
+
+Explanation:
+
+This query displays only the names of all students in the collection without displaying the `_id` field.
+
+Step 6: Execute the Limit Operation
+
+Syntax:
+
+```javascript
+db.collectionName.find(
+    {},
+    {field1: 1, field2: 1, _id: 0}
+).limit(5)
+```
+
+Example:
+
+```javascript
+db.users.find(
+    {},
+    {name: 1, email: 1, _id: 0}
+).limit(3)
+```
+
+Explanation:
+
+* Displays only the name and email fields.
+
+* Hides the `_id` field.
+
+* Displays only the first three documents.
+
+### 5\. Expected Output
+
+The following results are obtained after executing the queries:
+
+* All documents are displayed using `find()`.
+
+* Only the name field is displayed for roll number 5.
+
+* The `_id` field is hidden using `_id: 0`.
+
+* Only student names are displayed without any condition.
+
+* The `limit(3)` operation displays only three documents.
+
+* Unnecessary fields are excluded from the output.
+
+### 6\. Result
+
+Thus, Projection and Limit operations were successfully executed in MongoDB to select specific fields, ignore unwanted fields and restrict the number of documents displayed.
+
+### Memory Tricks for Practical 7
+
+1\. Remember P-I-E-L
+
+| Letter | Meaning            |
+| ------ | ------------------ |
+| P      | Projection         |
+| I      | Include fields (1) |
+| E      | Exclude fields (0) |
+| L      | Limit records      |
+
+2\. Golden Rule
+
+### 1
+
+SHOW
+
+Include field
+
+### 0
+
+HIDE
+
+Exclude field
+
+3\. Remember these three commands
+
+```javascript
+// Show only names
+db.StudDetails.find(
+    {},
+    {name: 1, _id: 0}
+)
+
+// Show name for roll number 5
+db.StudDetails.find(
+    {rno: 5},
+    {name: 1}
+)
+
+// Display only 3 records
+db.users.find().limit(3)
+```
+
+Easy trick: Projection = What to show. Limit = How many to show.
+
+### Important Viva Questions and Answers
+
+Q1. What is Projection in MongoDB?
+
+Projection is used to display only selected fields from documents.
+
+Q2. What is the use of `1` in projection?
+
+It is used to include a particular field.
+
+Q3. What is the use of `0` in projection?
+
+It is used to exclude a particular field.
+
+Q4. Why do we use `_id: 0`?
+
+To hide the default `_id` field from the output.
+
+Q5. What is the Limit operation?
+
+It restricts the number of documents returned by a query.
+
+Q6. What is the use of `limit(3)`?
+
+It displays a maximum of three documents.
+
+Q7. What is the use of `find()`?
+
+It retrieves documents from a collection.
+
+Q8. Can we use projection and limit together?
+
+Yes. We can select specific fields and restrict the number of documents in the same query.
+
+Q9. What is a collection in MongoDB?
+
+A collection is a group of documents.
+
+Q10. What is the difference between Projection and Limit?
+
+Projection controls which fields are displayed, whereas Limit controls how many documents are displayed.
+
+### Quick Revision Test
+
+5 Viva MCQs
+
+0/5 answered
+
+1. What is Projection used for?
+
+Select specific fields
+
+Delete documents
+
+Create database
+
+2. What does 1 mean in projection?
+
+Hide field
+
+Include field
+
+Delete field
+
+3. What does _id: 0 do?
+
+Shows ID
+
+Hides ID
+
+Creates ID
+
+4. What is the use of limit(3)?
+
+Displays 3 documents maximum
+
+Deletes 3 documents
+
+Creates 3 fields
+
+5. Which operation controls the fields displayed?
+
+Limit
+
+Projection
+
+Delete
+
+Submit answers
+
+Exam tip: Practical 7 is short and easy to score. Memorize the three main queries, especially `{name: 1, _id: 0}` and `.limit(3)`. Write the Aim, Introduction, Syntax, Steps, Expected Output and Result in your exam.
